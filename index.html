@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Today HWP Viewer - 오프라인에서 빠르고 안전하게 HWP, HWPX, HML, PDF 문서를 열고 인쇄·공유할 수 있는 문서 뷰어 앱">
+    <title>Today HWP Viewer - HWP / HWPX / PDF 문서 뷰어</title>
+    <style>
+        :root {
+            --primary-color: #1565c0;
+            --primary-dark: #0d47a1;
+            --primary-light: #e3f2fd;
+            --text-color: #1f2937;
+            --text-muted: #4b5563;
+            --light-bg: #f3f6fb;
+            --border-color: #e5e7eb;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.65;
+            background-color: #ffffff;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+            color: #ffffff;
+            padding: 72px 20px 64px;
+            text-align: center;
+        }
+        .app-icon {
+            width: 88px;
+            height: 88px;
+            border-radius: 22px;
+            background-color: #ffffff;
+            box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.35);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.3em;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .tagline {
+            font-size: 1.12em;
+            opacity: 0.92;
+            max-width: 600px;
+            margin: 0 auto 10px;
+        }
+        .formats {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 18px auto 28px;
+        }
+        .badge {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85em;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-google-play {
+            display: inline-block;
+            background-color: #000000;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.02em;
+            transition: transform 0.2s, background-color 0.2s;
+            border: 1px solid #333333;
+        }
+        .btn-google-play:hover {
+            transform: translateY(-2px);
+            background-color: #111827;
+        }
+        .btn-secondary {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.02em;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            transition: background-color 0.2s;
+        }
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.24);
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 20px 24px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 1.8em;
+            margin: 0 0 8px;
+            color: var(--primary-dark);
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin: 0 0 36px;
+            font-size: 0.98em;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+        .feature-card {
+            background: var(--light-bg);
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            border-radius: 16px;
+        }
+        .feature-icon {
+            font-size: 1.7em;
+            margin-bottom: 10px;
+        }
+        .feature-card h3 {
+            margin: 0 0 8px;
+            color: var(--primary-dark);
+            font-size: 1.15em;
+        }
+        .feature-card p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.94em;
+        }
+        .privacy-banner {
+            margin-top: 40px;
+            background: var(--primary-light);
+            border: 1px solid #bbdefb;
+            border-radius: 16px;
+            padding: 26px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .privacy-banner h3 {
+            margin: 0;
+            color: var(--primary-dark);
+            font-size: 1.18em;
+        }
+        .privacy-banner p {
+            margin: 0;
+            color: #1e3a5f;
+            font-size: 0.95em;
+        }
+        footer {
+            background-color: #111827;
+            color: #9ca3af;
+            text-align: center;
+            padding: 36px 20px;
+            margin-top: 56px;
+            font-size: 0.9em;
+        }
+        footer p {
+            margin: 6px 0;
+        }
+        footer a {
+            color: #60a5fa;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="app-icon" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V8L14 2Z" fill="#1565C0"/>
+                <path d="M14 2V8H20L14 2Z" fill="#90CAF9"/>
+                <rect x="7" y="12" width="10" height="1.8" rx="0.9" fill="#FFFFFF"/>
+                <rect x="7" y="15.5" width="7" height="1.8" rx="0.9" fill="#FFFFFF"/>
+            </svg>
+        </div>
+        <h1>Today HWP Viewer</h1>
+        <p class="tagline">기기 안에서 안전하고 빠르게 여는 오프라인 한글(HWP) · PDF 문서 뷰어</p>
+        <div class="formats">
+            <span class="badge">HWP</span>
+            <span class="badge">HWPX</span>
+            <span class="badge">HML</span>
+            <span class="badge">PDF</span>
+        </div>
+        <div class="btn-group">
+            <a href="https://play.google.com/store/apps/details?id=com.shilf.today_hwp_viewer" target="_blank" rel="noopener noreferrer" class="btn-google-play">
+                GET IT ON Google Play
+            </a>
+            <a href="./privacy.html" class="btn-secondary">
+                개인정보처리방침 (Privacy Policy)
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">주요 기능</h2>
+        <p class="section-subtitle">Key Features of Today HWP Viewer</p>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>100% 로컬 오프라인 렌더링</h3>
+                <p>HWP·HWPX·HML 문서를 외부 서버로 전송하지 않고, 기기 내부 엔진(WebAssembly)에서 직접 안전하게 열어봅니다.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>HWP · PDF 통합 지원</h3>
+                <p>한글 문서(HWP, HWPX, HML)와 PDF 파일을 한 앱에서 열람하고, 암호화된 한글 문서도 비밀번호 입력으로 열어볼 수 있습니다.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔎</div>
+                <h3>문서 내 검색 및 텍스트 추출</h3>
+                <p>긴 문서에서도 원하는 단어를 빠르게 찾고, 문서의 텍스트 내용을 손쉽게 확인하고 복사할 수 있습니다.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🖨️</div>
+                <h3>인쇄 및 PDF 변환·공유</h3>
+                <p>열어본 문서를 바로 인쇄하거나 PDF로 변환하여 공유할 수 있으며, 원본 파일 공유도 간편하게 지원합니다.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📁</div>
+                <h3>폴더 탐색 &amp; 자동 스캔</h3>
+                <p>파일 관리자·메신저에서 바로 문서를 열거나, 권한 허용 시 기기 내 한글 문서를 폴더별로 자동 모아보고 최근 문서를 고정할 수 있습니다.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌙</div>
+                <h3>라이트 · 다크 테마</h3>
+                <p>시스템 설정, 라이트 모드, 다크 모드를 지원하며 설정에서 하단 배너 광고 표시 여부를 현재 세션 동안 간편하게 조절할 수 있습니다.</p>
+            </div>
+        </div>
+
+        <section class="privacy-banner">
+            <h3>문서는 기기 밖으로 나가지 않습니다</h3>
+            <p>Today HWP Viewer는 회원가입이나 외부 문서 변환 서버를 사용하지 않습니다. 모든 문서 열람·검색·인쇄 변환 처리는 사용자 기기 내부에서만 이루어집니다. 자세한 내용은 <a href="./privacy.html">개인정보처리방침</a>에서 확인하실 수 있습니다.</p>
+            <p style="font-size: 0.88em; opacity: 0.88;">Your documents never leave your device. Today HWP Viewer renders HWP, HWPX, HML, and PDF files entirely offline on your device without uploading them to any server.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Today HWP Viewer. All rights reserved.</p>
+        <p>
+            <a href="./privacy.html">개인정보처리방침 (Privacy Policy)</a> |
+            <a href="./app-ads.txt">app-ads.txt</a>
+        </p>
+        <p style="font-size: 0.84em; margin-top: 10px;">
+            문의 (Contact): <a href="mailto:shilf0713+hwp@gmail.com">shilf0713+hwp@gmail.com</a>
+        </p>
+    </footer>
+
+</body>
+</html>

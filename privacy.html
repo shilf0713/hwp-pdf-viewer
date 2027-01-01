@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>개인정보처리방침 | 오늘 뷰어 - 빠르고 가벼운 PDF, HWP 뷰어</title>
+  <title>개인정보처리방침 | 오늘 뷰어 (Today Viewer)</title>
   <style>
     :root {
       --primary: #2563eb;
@@ -124,24 +124,24 @@
   <section id="ko">
     <h1>개인정보처리방침</h1>
     <p class="meta">
-      최종 수정일: 2026년 12월 25일 · 앱 이름: 오늘 뷰어 - 빠르고 가벼운 PDF, HWP 뷰어 (Today HWP Viewer, com.shilf.today_hwp_viewer) · 개발자: seojoon
+      최종 수정일: 2027년 1월 1일 · 앱 이름: 오늘 뷰어 (Today Viewer, com.shilf.today_hwp_viewer) · 개발자: seojoon
     </p>
 
     <p>
       본 개인정보처리방침은 <strong>seojoon</strong>(이하 "개발자")이 제공하는 모바일 애플리케이션
-      <strong>오늘 뷰어 - 빠르고 가벼운 PDF, HWP 뷰어</strong>(Today HWP Viewer, 이하 "앱")의 이용과 관련하여
+      <strong>오늘 뷰어 (Today Viewer)</strong>(이하 "앱")의 이용과 관련하여
       사용자의 정보 처리 방식 및 보호 조치를 안내합니다.
     </p>
 
     <div class="summary-box">
-      <strong>핵심 요약:</strong> 앱은 회원가입이나 로그인을 요구하지 않으며, 사용자가 열람하는 HWP·HWPX·HML·PDF 문서를
+      <strong>핵심 요약:</strong> 앱은 회원가입이나 로그인을 요구하지 않으며, 사용자가 열람하는 PDF·DOCX·HWP·HWPX·HML 문서를
       개발자 서버나 외부 서버로 업로드·저장하지 않습니다. 모든 문서 처리는 사용자 기기 내부에서만 오프라인으로 이루어집니다.
     </div>
 
     <h2>1. 수집하는 정보 및 문서 처리 방식</h2>
     <p>앱은 사용자의 이름, 전화번호, 이메일, 계정 정보 등의 개인 식별 정보를 직접 수집하거나 자체 서버에 저장하지 않습니다.</p>
     <ul>
-      <li><strong>문서 파일 처리:</strong> 사용자가 앱에서 여는 HWP, HWPX, HML, PDF 문서는 기기 내부 WebAssembly 엔진(<code>@rhwp/core</code>) 및 로컬 루프백 서버(<code>127.0.0.1</code>)를 통해서만 렌더링되며, 외부로 전송되지 않습니다.</li>
+      <li><strong>문서 파일 처리:</strong> 사용자가 앱에서 여는 PDF, DOCX, HWP, HWPX, HML 문서는 기기 내부 엔진(WebAssembly <code>@rhwp/core</code>, 로컬 스크립트 <code>docx-preview</code> / <code>jszip</code>) 및 로컬 루프백 서버(<code>127.0.0.1</code>)를 통해서만 렌더링되며, 외부로 전송되지 않습니다.</li>
       <li><strong>암호화된 문서 비밀번호:</strong> 암호가 설정된 문서를 열 때 입력한 비밀번호는 문서를 복호화하는 데에만 메모리에서 일시적으로 사용되며, 저장되거나 외부로 전송되지 않습니다.</li>
       <li><strong>기기 내 로컬 저장 데이터:</strong> 앱 설정(테마 모드, 자동 스캔 사용 여부), 최근 열어본 문서 목록 및 고정 상태는 기기 내부 SharedPreferences에 저장됩니다. 또한 최근 문서를 빠르게 다시 열기 위해 최대 40개의 문서 사본이 앱 내부 저장소(<code>recent_cache</code>)에 캐시됩니다.</li>
       <li><strong>인쇄 및 공유:</strong> 인쇄, PDF 변환 공유, 원본 파일 공유 기능은 사용자가 직접 실행한 경우에만 Android 시스템 인쇄/공유 창을 통해 동작합니다.</li>
@@ -149,9 +149,9 @@
 
     <h2>2. 앱 권한 사용 목적</h2>
     <ul>
-      <li><strong>인터넷 권한 (INTERNET):</strong> Android WebView에서 기기 내부 로컬 루프백 서버(<code>127.0.0.1</code>)로 HWP 문서를 렌더링하기 위해 필요하며, 하단 배너 광고(Google AdMob) 로드에도 사용됩니다. 일반 외부 평문 HTTP 통신은 차단되어 있습니다.</li>
+      <li><strong>인터넷 권한 (INTERNET):</strong> Android WebView에서 기기 내부 로컬 루프백 서버(<code>127.0.0.1</code>)로 문서를 렌더링하기 위해 필요하며, 하단 배너 광고(Google AdMob) 로드에도 사용됩니다. 일반 외부 평문 HTTP 통신은 차단되어 있습니다.</li>
       <li><strong>저장소 읽기 권한 (READ_EXTERNAL_STORAGE, Android 12 이하):</strong> 기기에 저장된 문서 파일을 열어보기 위해 사용됩니다.</li>
-      <li><strong>모든 파일 접근 권한 (MANAGE_EXTERNAL_STORAGE, 선택 사항):</strong> 사용자가 설정에서 직접 권한을 허용하고 자동 스캔 기능을 사용하는 경우에 한해, 기기 내 <code>.hwp</code>, <code>.hwpx</code>, <code>.hml</code> 문서를 검색하고 폴더별로 모아 보여주는 목적으로만 사용됩니다. 스캔된 파일 목록이나 내용은 외부로 전송되지 않습니다.</li>
+      <li><strong>모든 파일 접근 권한 (MANAGE_EXTERNAL_STORAGE, 선택 사항):</strong> 사용자가 설정에서 직접 권한을 허용하고 자동 스캔 기능을 사용하는 경우에 한해, 기기 내 <code>.hwp</code>, <code>.hwpx</code>, <code>.hml</code>, <code>.docx</code>, <code>.pdf</code> 문서를 검색하고 폴더별로 모아 보여주는 목적으로만 사용됩니다. 스캔된 파일 목록이나 내용은 외부로 전송되지 않습니다.</li>
     </ul>
 
     <h2>3. 제3자 서비스 및 광고 (Google AdMob)</h2>
@@ -191,7 +191,7 @@
     <p>본 개인정보처리방침 또는 앱 이용과 관련하여 문의사항이 있으시면 아래로 연락해 주시기 바랍니다.</p>
     <div class="contact-box">
       <p style="margin: 0;">
-        <strong>앱 이름:</strong> 오늘 뷰어 - 빠르고 가벼운 PDF, HWP 뷰어 (Today HWP Viewer)<br>
+        <strong>앱 이름:</strong> 오늘 뷰어 (Today Viewer)<br>
         <strong>개발자:</strong> seojoon<br>
         <strong>이메일:</strong> <a href="mailto:shilf0713+hwp@gmail.com">shilf0713+hwp@gmail.com</a>
       </p>
@@ -204,18 +204,17 @@
   <section id="en" lang="en">
     <h1>Privacy Policy</h1>
     <p class="meta">
-      Last updated: December 25, 2026 · App: 오늘 뷰어 - 빠르고 가벼운 PDF, HWP 뷰어 (Today HWP Viewer, com.shilf.today_hwp_viewer) · Developer: seojoon
+      Last updated: January 1, 2027 · App: 오늘 뷰어 (Today Viewer, com.shilf.today_hwp_viewer) · Developer: seojoon
     </p>
 
     <p>
       This Privacy Policy governs your use of the mobile application
-      <strong>오늘 뷰어 - 빠르고 가벼운 PDF, HWP 뷰어</strong> (also referred to as <strong>Today HWP Viewer</strong>,
-      hereinafter referred to as the "App"), created and published by <strong>seojoon</strong> (the "Developer").
+      <strong>오늘 뷰어 (Today Viewer)</strong> (hereinafter referred to as the "App"), created and published by <strong>seojoon</strong> (the "Developer").
     </p>
 
     <div class="summary-box">
-      <strong>Summary:</strong> The App does not require an account or login, and it never uploads your HWP, HWPX, HML,
-      or PDF documents to the developer's servers or any external server. All document rendering and processing happen
+      <strong>Summary:</strong> The App does not require an account or login, and it never uploads your PDF, DOCX, HWP, HWPX,
+      or HML documents to the developer's servers or any external server. All document rendering and processing happen
       strictly offline on your device.
     </div>
 
@@ -225,7 +224,7 @@
       or email address) on any server controlled by seojoon.
     </p>
     <ul>
-      <li><strong>Document Files:</strong> HWP, HWPX, HML, and PDF files opened in the App are rendered locally on your device using an embedded WebAssembly engine (<code>@rhwp/core</code>) and an internal loopback server (<code>127.0.0.1</code>). Your files are never transmitted externally.</li>
+      <li><strong>Document Files:</strong> PDF, DOCX, HWP, HWPX, and HML files opened in the App are rendered locally on your device using an embedded WebAssembly engine (<code>@rhwp/core</code>), local rendering scripts (<code>docx-preview</code> / <code>jszip</code>), and an internal loopback server (<code>127.0.0.1</code>). Your files are never transmitted externally.</li>
       <li><strong>Document Passwords:</strong> If you open a password-protected document, the password is used solely in memory to decrypt the file and is neither saved nor transmitted.</li>
       <li><strong>Local On-Device Storage:</strong> Preferences (theme mode, auto-scan toggle) and recent document metadata/pin states are stored locally via SharedPreferences. Up to 40 recently opened documents may be cached in app-internal storage (<code>recent_cache</code>) so they can be reopened quickly offline.</li>
       <li><strong>Printing and Sharing:</strong> Printing, PDF export/sharing, and original file sharing occur only when explicitly triggered by the user through the standard Android print and share sheets.</li>
@@ -233,9 +232,9 @@
 
     <h2>2. Permissions Used by the App</h2>
     <ul>
-      <li><strong>Internet (INTERNET):</strong> Required on Android so WebView can communicate with the local loopback HTTP server (<code>127.0.0.1</code>) used for offline HWP rendering, and to load Google AdMob banner ads. Cleartext HTTP traffic to external hosts is disabled.</li>
+      <li><strong>Internet (INTERNET):</strong> Required on Android so WebView can communicate with the local loopback HTTP server (<code>127.0.0.1</code>) used for offline document rendering, and to load Google AdMob banner ads. Cleartext HTTP traffic to external hosts is disabled.</li>
       <li><strong>Read External Storage (READ_EXTERNAL_STORAGE, Android 12 and below):</strong> Used to open local document files stored on your device.</li>
-      <li><strong>All Files Access (MANAGE_EXTERNAL_STORAGE, optional):</strong> Used solely when granted by the user to automatically scan and group <code>.hwp</code>, <code>.hwpx</code>, and <code>.hml</code> documents stored on the device. Neither file lists nor file contents are uploaded or shared.</li>
+      <li><strong>All Files Access (MANAGE_EXTERNAL_STORAGE, optional):</strong> Used solely when granted by the user to automatically scan and group <code>.hwp</code>, <code>.hwpx</code>, <code>.hml</code>, <code>.docx</code>, and <code>.pdf</code> documents stored on the device. Neither file lists nor file contents are uploaded or shared.</li>
     </ul>
 
     <h2>3. Third-Party Services and Advertising (Google AdMob)</h2>
@@ -280,7 +279,7 @@
     <p>If you have any questions or suggestions about this Privacy Policy, please contact seojoon at:</p>
     <div class="contact-box">
       <p style="margin: 0;">
-        <strong>App:</strong> 오늘 뷰어 - 빠르고 가벼운 PDF, HWP 뷰어 (Today HWP Viewer)<br>
+        <strong>App:</strong> 오늘 뷰어 (Today Viewer)<br>
         <strong>Developer:</strong> seojoon<br>
         <strong>Email:</strong> <a href="mailto:shilf0713+hwp@gmail.com">shilf0713+hwp@gmail.com</a>
       </p>
@@ -288,7 +287,7 @@
   </section>
 
   <footer>
-    <p>© 2026 seojoon. All rights reserved.</p>
+    <p>© 2027 seojoon. All rights reserved.</p>
     <p>
       <a href="./index.html">Home</a> |
       <a href="./app-ads.txt">app-ads.txt</a>
